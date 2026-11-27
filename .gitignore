@@ -1,2 +1,4 @@
 node_modules/
 dist
+# vitepress 构建缓存（自动生成，不应进版本库）
+docs/.vitepress/cache/
