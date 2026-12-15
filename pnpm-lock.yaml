@@ -21,9 +21,24 @@ importers:
         specifier: ^3.5.13
         version: 3.5.13
     devDependencies:
+      '@braintree/sanitize-url':
+        specifier: ^6.0.4
+        version: 6.0.4
       '@types/node':
         specifier: ^22.10.2
         version: 22.14.0
+      cytoscape:
+        specifier: ^3.34.3
+        version: 3.34.3
+      cytoscape-cose-bilkent:
+        specifier: ^4.1.0
+        version: 4.1.0(cytoscape@3.34.3)
+      dayjs:
+        specifier: ^1.11.23
+        version: 1.11.23
+      debug:
+        specifier: ^4.4.3
+        version: 4.4.3
       markdown-it-mathjax3:
         specifier: ^4.3.2
         version: 4.3.2
@@ -759,10 +774,6 @@ packages:
     resolution: {integrity: sha512-ki1/VuRIHFCzxWNrsshHYPs6L7TvLu3DL+TyIGEsRcvVERmxokbf5Gdk7mFxZnTdiGtnA4cfSmjZJMviqSuZrQ==}
     peerDependencies:
       cytoscape: ^3.2.0
-
-  cytoscape@3.30.4:
-    resolution: {integrity: sha512-OxtlZwQl1WbwMmLiyPSEBuzeTIQnwZhJYYWFzZ2PhEHVFwpeaqNIkUzSiso00D98qk60l8Gwon2RP304d3BJ1A==}
-    engines: {node: '>=0.10'}
 
   cytoscape@3.34.3:
     resolution: {integrity: sha512-yfYGhRcGAntq6YBD583j4n0Eg3jIxvWmZtz/5uz9UYkeIStSlMxuUja+ec5j3iBD8nv1rwaOAYMW09tBdkSeaQ==}
@@ -1736,9 +1747,9 @@ snapshots:
   '@mermaid-js/mermaid-mindmap@9.3.0':
     dependencies:
       '@braintree/sanitize-url': 6.0.4
-      cytoscape: 3.30.4
-      cytoscape-cose-bilkent: 4.1.0(cytoscape@3.30.4)
-      cytoscape-fcose: 2.2.0(cytoscape@3.30.4)
+      cytoscape: 3.34.3
+      cytoscape-cose-bilkent: 4.1.0(cytoscape@3.34.3)
+      cytoscape-fcose: 2.2.0(cytoscape@3.34.3)
       d3: 7.9.0
       khroma: 2.1.0
       non-layered-tidy-tree-layout: 2.0.2
@@ -2146,24 +2157,15 @@ snapshots:
 
   csstype@3.1.3: {}
 
-  cytoscape-cose-bilkent@4.1.0(cytoscape@3.30.4):
-    dependencies:
-      cose-base: 1.0.3
-      cytoscape: 3.30.4
-    optional: true
-
   cytoscape-cose-bilkent@4.1.0(cytoscape@3.34.3):
     dependencies:
       cose-base: 1.0.3
       cytoscape: 3.34.3
 
-  cytoscape-fcose@2.2.0(cytoscape@3.30.4):
+  cytoscape-fcose@2.2.0(cytoscape@3.34.3):
     dependencies:
       cose-base: 2.2.0
-      cytoscape: 3.30.4
-    optional: true
-
-  cytoscape@3.30.4:
+      cytoscape: 3.34.3
     optional: true
 
   cytoscape@3.34.3: {}

@@ -14,7 +14,12 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@braintree/sanitize-url": "^6.0.4",
     "@types/node": "^22.10.2",
+    "cytoscape": "^3.34.3",
+    "cytoscape-cose-bilkent": "^4.1.0",
+    "dayjs": "^1.11.23",
+    "debug": "^4.4.3",
     "markdown-it-mathjax3": "^4.3.2",
     "mermaid": "^10.9.1",
     "sass": "^1.88.0",
@@ -26,12 +31,5 @@
     "markdown-it-sub": "^2.0.0",
     "markdown-it-sup": "^2.0.0",
     "vue": "^3.5.13"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "@parcel/watcher",
-      "vue-demi"
-    ]
   }
 }

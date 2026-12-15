@@ -43,7 +43,7 @@ graph LR
 
 ### 14.1.1 `Node` 类型
 
-`DOM` Level 1 描述了名为 `Node` 的接口，这个接口是所有 `DOM` 节点类型都必须实现的。`Node` 接口在 JavaScript 中被实现为 `Node` 类型，在除 IE 之外的所有浏览器中都可以直接访问这个类型。在 JavaScript 中，所有节点类型都继承 `Node` 类型，因此所有类型都共享相同的基本属性和方法。
+`DOM Level 1` 描述了名为 `Node` 的接口，这个接口是所有 `DOM` 节点类型都必须实现的。`Node` 接口在 JavaScript 中被实现为 `Node` 类型，在除 IE 之外的所有浏览器中都可以直接访问这个类型。在 JavaScript 中，所有节点类型都继承 `Node` 类型，因此所有类型都共享相同的基本属性和方法。
 
 每个节点都有 `nodeType` 属性，表示该节点的类型。节点类型由定义在 `Node` 类型上的 12 个数值常量表示：
 
@@ -136,11 +136,11 @@ let formerLastChild = someNode.removeChild(someNode.lastChild)
 
 与 `replaceChild()` 方法一样，通过 `removeChild()` 被移除的节点从技术上说仍然被同一个文档所拥有，但文档中已经没有它的位置。
 
-:::details `moveBefore`
+:::info `moveBefore`
 
 Chrome 133 版本（将于 2 月 4 日发布稳定版）引入了一个新的 `DOM` 操作方法：`Node.prototype.moveBefore`。这一方法虽然看似简单，但其意义重大，因为它能够在移动 `DOM` 元素时保留元素的状态。传统的 `DOM` 移动操作通常需要先移除元素再重新插入，这会导致元素的状态重置，而 `moveBefore` 则避免了这一问题。
 
-`moveBefore` 方法能够在移动 `DOM` 元素时保留其状态，这意味着：内嵌框架 (iframe) 会保持加载状态，活动元素会保持焦点，弹出窗口、全屏模式、模态对话框会保持打开状态，CSS 过渡和动画会继续执行。
+`moveBefore` 方法能够在移动 `DOM` 元素时保留其状态，这意味着：内嵌框架 (`iframe`) 会保持加载状态，活动元素会保持焦点，弹出窗口、全屏模式、模态对话框会保持打开状态，CSS 过渡和动画会继续执行。
 
 ```javascript
 // 把 box2 节点移动到 box1 节点之前
@@ -166,7 +166,7 @@ document.body.moveBefore(box2, box1)
 `Document` 类型是 JavaScript 中表示文档节点的类型。在浏览器中，文档对象 `document` 是 `HTMLDocument` 的实例（`HTMLDocument` 继承 `Document`）​，表示整个 HTML 页面。`document` 是 `window` 对象的属性，因此是一个全局对象。`Document` 类型的节点有以下特征：
 
 ❑ `nodeType` 等于 9；<br />
-❑ `nodeName` 值为 “#document”；<br />
+❑ `nodeName` 值为 `#document`；<br />
 ❑ `nodeValue` 值为 `null`；<br />
 ❑ `parentNode` 值为 `null`；<br />
 ❑ `ownerDocument` 值为 `null`；<br />
@@ -174,7 +174,7 @@ document.body.moveBefore(box2, box1)
 
 #### 1．文档子节点
 
-虽然 `DOM` 规范规定 `Document` 节点的子节点可以是 `DocumentType`、`Element`、`ProcessingInstruction`<span style="color: #e74c3c;">【修正】原内容有误，已改为：`ProcessingInstruction`</span> 或 `Comment`，但也提供了两个访问子节点的快捷方式。第一个是 `documentElement` 属性，始终指向 HTML 页面中的 `<html>` 元素。虽然 `document.childNodes` 中始终有 `<html>` 元素，但使用 `documentElement` 属性可以更快更直接地访问该元素。假如有以下简单的页面：
+虽然 `DOM` 规范规定 `Document` 节点的子节点可以是 `DocumentType`、`Element`、`ProcessingInstruction` 或 `Comment`，但也提供了两个访问子节点的快捷方式。第一个是 `documentElement` 属性，始终指向 HTML 页面中的 `<html>` 元素。虽然 `document.childNodes` 中始终有 `<html>` 元素，但使用 `documentElement` 属性可以更快更直接地访问该元素。假如有以下简单的页面：
 
 ```html
 <html>
@@ -222,7 +222,7 @@ let domain = document.domain
 let referrer = document.referrer
 ```
 
-在这些属性中，只有 `domain` 属性是可以设置的。出于安全考虑，给 `domain` 属性设置的值是有限制的。如果 `URL` 包含子域名如 `p2p.wrox.com`，则可以将 `domain` 设置为 “`wrox.com`”（`URL` 包含 “`www`” 时也一样，比如 `www.wrox.com`）​。不能给这个属性设置 URL 中不包含的值。浏览器对 `domain` 属性还有一个限制，即这个属性一旦放松就不能再收紧。比如，把 `document.domain` 设置为 “wrox.com” 之后，就不能再将其设置回 “`p2p.wrox.com`”，后者会导致错误。
+在这些属性中，只有 `domain` 属性是可以设置的。出于安全考虑，给 `domain` 属性设置的值是有限制的。如果 `URL` 包含子域名如 `p2p.wrox.com`，则可以将 `domain` 设置为 `'wrox.com'`（`URL` 包含 “`www`” 时也一样，比如 `www.wrox.com`）​。不能给这个属性设置 URL 中不包含的值。浏览器对 `domain` 属性还有一个限制，即这个属性一旦放松就不能再收紧。比如，把 `document.domain` 设置为 `'wrox.com'` 之后，就不能再将其设置回 “`p2p.wrox.com`”，后者会导致错误。
 
 ```javascript
 // 页面来自 p2p.wrox.com
@@ -237,15 +237,15 @@ document.domain = 'p2p.wrox.com' // 收紧，错误！
 
 #### 3．定位元素
 
-使用 `DOM` 最常见的情形可能就是获取某个或某组元素的引用，然后对它们执行某些操作。`document` 对象上暴露了一些方法，可以实现这些操作。`getElementById()` 和 `getElementsByTagName()`<span style="color: #e74c3c;">【修正】原内容有误，已改为：`getElementsByTagName()`</span> 就是 `Document` 类型提供的两个方法。
+使用 `DOM` 最常见的情形可能就是获取某个或某组元素的引用，然后对它们执行某些操作。`document` 对象上暴露了一些方法，可以实现这些操作。`getElementById()` 和 `getElementsByTagName()` 就是 `Document` 类型提供的两个方法。
 
 `getElementById()` 方法接收一个参数，即要获取元素的 ID，如果找到了则返回这个元素，如果没找到则返回 `null`。参数 ID 必须跟元素在页面中的 `id` 属性值完全匹配，包括大小写。如果页面中存在多个具有相同 ID 的元素，则 `getElementById()` 返回在文档中出现的第一个元素。
 
-`getElementsByTagName()` 是另一个常用来获取元素引用的方法。这个方法接收一个参数，即要获取元素的标签名，返回包含零个或多个元素的 `NodeList`。在 HTML 文档中，这个方法返回一个 `HTMLCollection` 对象。考虑到二者都是 “实时” 列表，`HTMLCollection` 与 `NodeList` 是很相似的。
+`getElementsByTagName()` 是另一个常用来获取元素引用的方法。这个方法接收一个参数，即要获取元素的标签名，返回一个包含零个或多个匹配元素的 `HTMLCollection`（无论在 HTML 还是 XML 文档中，返回值都是这个类型）。与 `NodeList` 一样，它也是类数组对象，可以按索引取值，也有 `length` 属性；而且它同样是 “实时” 的集合，文档结构一变，集合内容立刻跟着变。
 
 `HTMLCollection` 对象还有一个额外的方法 `namedItem()`，可通过标签的 `name` 属性取得某一项的引用。
 
-使用传统方法 `getElementsByClassName()` 和 `getElementsByTagName()` 获取的 `HTMLCollection` 对象是一个动态集合，集合会随着选择元素的改变而改变。而使用 selectors API 中的方法 `querySelectorAll()`<span style="color: #e74c3c;">【修正】原内容有误，已改为：`querySelectorAll()`</span> 获取的 `NodeList` 对象是一个静态集合，只要选取出来，就和选取的元素没有任何关系。
+使用传统方法 `getElementsByClassName()` 和 `getElementsByTagName()` 获取的 `HTMLCollection` 对象是一个动态集合，文档中节点的增删、`class` 或标签匹配情况的变化，都会实时反映到集合上。而使用 Selectors API 中的方法 `querySelectorAll()` 获取的 `NodeList` 对象是一个静态集合：集合的长度和成员在调用时就已确定，之后 `DOM` 再变化也不会更新；但集合里的成员仍是文档中的真实节点，节点自身的属性和内容变化依然可见。
 
 ```html
 <img src="myimage.gif" name="myImage" />
@@ -264,37 +264,9 @@ document.domain = 'p2p.wrox.com' // 收紧，错误！
 
 `HTMLDocument` 类型上定义的获取元素的第三个方法是 `getElementsByName()`。顾名思义，这个方法会返回具有给定 `name` 属性的所有元素。
 
-与 `getElementsByTagName()` 一样，`getElementsByName()` 方法也返回 `HTMLCollection`。不过在这种情况下，`namedItem()` 方法只会取得第一项（因为所有项的 `name` 属性都一样）​。
+与 `getElementsByTagName()` 不同，`getElementsByName()` 返回的是一个 **实时的 `NodeList`**，而不是 `HTMLCollection`；集合中的顺序是元素在文档中出现的顺序，只能按索引取值，不支持 `namedItem()` 这类按名字取项的访问方式。
 
-:::details `NodeList` 和 `HTMLCollection` 的区别
-
-一、`NodeList`：文档节点的集合，只能通过索引获取
-
-1.  获取 `NodeList` 对象的方法：<br />
-    （1）一些旧版本浏览器中的方法(如 `getElementsByClassName()`)，返回的是 `NodeList` 对象，而不是 `HTMLCollection` 对象。<br />
-    （2）所有浏览器的 `Node.childNodes` 属性返回的是 `NodeList` 对象。<br />
-    （3）大部分浏览器的 `document.querySelectorAll()` 返回 `NodeList` 对象。
-
-2.  `NodeList` 对象中的属性和方法：<br />
-    （1）`item()` —— 返回某个元素基于文档树的索引 <br />
-    （2）`length` —— 返回 `NodeList` 的节点数量。<br />
-    （3）`NodeList.forEach()` 方法用于遍历 `NodeList` 的所有成员。它接受一个回调函数作为参数，每一轮遍历就执行一次这个回调函数，用法与数组实例的 forEach 方法完全一致。<br />
-    （4）`NodeList.keys()`/`values()`/`entries()` —— 这三个方法都返回一个 ES6 的遍历器对象，可以通过 for...of 循环遍历获取每一个成员的信息。
-
-二、`HTMLCollection`：html 元素的集合，可以通过 `id`、`name` 或索引获取
-
-3.  `HTMLCollection` 对象中的属性和方法：<br />
-    （1）`item(index)` —— 返回 `HTMLCollection` 中指定索引的元素，不存在返回 `null`。<br />
-    （2）`length`（只读）—— 返回 `HTMLCollection` 中元素的数量。
-
-三、`HTMLCollection` 与 `NodeList` 的区别
-
-1. `NodeList` 是一个静态集合，其不受 `DOM` 树元素变化的影响；相当于是 `DOM` 树快照，节点数量和类型的快照，就是对节点增删，`NodeList` 感觉不到。但是对节点内部内容修改，是可以感觉到的，比如修改 `innerHTML`。
-2. `HTMLCollection` 是动态绑定的，是一个动态集合，`DOM` 树发生变化，`HTMLCollection` 也会随之变化，节点的增删是敏感的。只有 `NodeList` 对象有包含属性节点和文本节点。
-3. `HTMLCollection` 元素可以通过 `name`、`id` 或 `index` 索引来获取。`NodeList` 只能通过 index 索引来获取。
-4. `HTMLCollection` 和 `NodeList` 本身无法使用数组的方法：`pop()`、`push()`、`join()` 等。除非你把他转为一个数组，你使用上面所介绍的方法将其转换为数组。
-
-:::
+两者的完整区别（含实时、静态的来源对照）见 14.2.4 [使用 `NodeList`](#使用-nodelist)。
 
 #### 4．特殊集合
 
@@ -308,13 +280,11 @@ document.domain = 'p2p.wrox.com' // 收紧，错误！
 
 #### 5．`DOM` 兼容性检测
 
-`DOM` Level 1 为 `document.implementation` 定义了一个 `hasFeature()` 方法，用于确定浏览器是否支持特定的 `DOM` 功能。这个方法接收两个参数：功能名称和版本号，返回布尔值。例如：
+`DOM Level 1` 为 `document.implementation` 定义了一个 `hasFeature()` 方法，用于确定浏览器是否支持特定的 `DOM` 功能。这个方法接收两个参数：功能名称和版本号，返回布尔值。例如：
 
 ```javascript
 let hasXmlDom = document.implementation.hasFeature('XML', '1.0')
 ```
-
-<span style="color: #3498db;">【补充】增加了 `hasFeature()` 的说明与示例。需要说明的是，该方法的返回值并不可靠，现代开发中更推荐使用能力检测（如直接判断 `document.createElement`、`MutationObserver` 等是否存在）来推断浏览器支持情况。</span>
 
 #### 6．文档写入
 
@@ -326,7 +296,7 @@ document.write('<strong>' + new Date().toString() + '</strong>')
 
 如果是在页面加载完之后再调用 `document.write()`，则输出的内容会重写整个页面。
 
-:::details `document.write()` 和 `innerHTML` 的区别
+:::info `document.write()` 和 `innerHTML` 的区别
 
 |          |           document.write()           |          innerHTML          |
 | :------: | :----------------------------------: | :-------------------------: |
@@ -367,7 +337,7 @@ document.write('<strong>' + new Date().toString() + '</strong>')
 ❑ `id`，元素在文档中的唯一标识符；<br />
 ❑ `title`，包含元素的额外信息，通常以提示条形式展示；<br />
 ❑ `lang`，元素内容的语言代码（很少用）​；<br />
-❑ `dir`，语言的书写方向（“ltr” 表示从左到右，“rtl” 表示从右到左，同样很少用）​；<br />
+❑ `dir`，语言的书写方向（`ltr` 表示从左到右，`rtl` 表示从右到左，同样很少用）​；<br />
 ❑ `className`，相当于 `class` 属性，用于指定元素的 CSS 类（因为 `class` 是 ECMAScript 关键字，所以不能直接用这个名字）​。
 
 所有这些都可以用来获取对应的属性值，也可以用来修改相应的值。
@@ -394,7 +364,7 @@ document.write('<strong>' + new Date().toString() + '</strong>')
 ```
 
 :::tip 注意
-属性名不区分大小写，因此 “ID” 和 “id” 被认为是同一个属性。另外，根据 HTML5 规范的要求，自定义属性名应该以 `data-` 作为前缀以方便验证。
+属性名不区分大小写，因此 'ID' 和 'id' 被认为是同一个属性。另外，根据 HTML5 规范的要求，自定义属性名应该以 `data-` 作为前缀以方便验证。
 :::
 
 元素的所有属性也可以通过相应 `DOM` 元素对象的属性来取得。当然，这包括 `HTMLElement` 上定义的直接映射对应属性的 5 个属性，还有所有公认（非自定义）的属性也会被添加为 `DOM` 对象的属性。比如下面的例子：
@@ -419,12 +389,13 @@ document.write('<strong>' + new Date().toString() + '</strong>')
 
 :::tip 注意
 在 `DOM` 对象上添加自定义属性，如下面的例子所示，不会自动让它变成元素的属性：
-:::
 
 ```javascript
 div.mycolor = 'red'
 console.log(div.getAttribute('mycolor')) // null（IE 除外）
 ```
+
+:::
 
 最后一个方法 `removeAttribute()` 用于从元素中删除属性。这样不单单是清除属性的值，而是会把整个属性完全从元素中去掉。
 
@@ -492,7 +463,7 @@ for (let i = 0, len = element.childNodes.length; i < len; ++i) {
 `Text` 节点由 `Text` 类型表示，包含按字面解释的纯文本，也可能包含转义后的 HTML 字符，但不含 HTML 代码。`Text` 类型的节点具有以下特征：
 
 ❑ `nodeType` 等于 3；<br />
-❑ `nodeName` 值为 “#text”；<br />
+❑ `nodeName` 值为 `#text`；<br />
 ❑ `nodeValue` 值为节点中包含的文本；<br />
 ❑ `parentNode` 值为 `Element` 对象；<br />
 ❑ 不支持子节点。
@@ -585,7 +556,7 @@ console.log(element.childNodes.length) // 2
 `DOM` 中的注释通过 `Comment` 类型表示。`Comment` 类型的节点具有以下特征：
 
 ❑ `nodeType` 等于 8；<br />
-❑ `nodeName` 值为 “#comment”；<br />
+❑ `nodeName` 值为 `#comment`；<br />
 ❑ `nodeValue` 值为注释的内容；<br />
 ❑ `parentNode` 值为 `Document` 或 `Element` 对象；<br />
 ❑ 不支持子节点。
@@ -609,7 +580,7 @@ console.log(element.childNodes.length) // 2
 `CDATASection` 类型表示 XML 中特有的 `CDATA` 区块。`CDATASection` 类型继承 `Text` 类型，因此拥有包括 `splitText()` 在内的所有字符串操作方法。`CDATASection` 类型的节点具有以下特征：
 
 ❑ `nodeType` 等于 4；<br />
-❑ `nodeName` 值为 “#cdata-section”；<br />
+❑ `nodeName` 值为 `#cdata-section`；<br />
 ❑ `nodeValue` 值为 `CDATA` 区块的内容；<br />
 ❑ `parentNode` 值为 `Document` 或 `Element` 对象；<br />
 ❑ 不支持子节点。
@@ -634,7 +605,7 @@ console.log(element.childNodes.length) // 2
 ❑ `parentNode` 值为 `Document` 对象；<br />
 ❑ 不支持子节点。
 
-`DocumentType` 对象在 `DOM` Level 1 中不支持动态创建，只能在解析文档代码时创建。对于支持这个类型的浏览器，`DocumentType` 对象保存在 `document.doctype` 属性中。`DOM` Level 1 规定了 `DocumentType` 对象的 3 个属性：`name`、`entities` 和 `notations`。其中，`name` 是文档类型的名称，entities 是这个文档类型描述的实体的 `NamedNodeMap`，而 notations 是这个文档类型描述的表示法的 `NamedNodeMap`。因为浏览器中的文档通常是 HTML 或 XHTML 文档类型，所以 `entities` 和 `notations` 列表为空。​（这个对象只包含行内声明的文档类型。​）无论如何，只有 `name` 属性是有用的。这个属性包含文档类型的名称，即紧跟在 `<!DOCTYPE` 后面的那串文本。比如下面的 HTML 4.01 严格文档类型：
+`DocumentType` 对象在 `DOM Level 1` 中不支持动态创建，只能在解析文档代码时创建。对于支持这个类型的浏览器，`DocumentType` 对象保存在 `document.doctype` 属性中。`DOM Level 1` 规定了 `DocumentType` 对象的 3 个属性：`name`、`entities` 和 `notations`。其中，`name` 是文档类型的名称，`entities` 是这个文档类型描述的实体的 `NamedNodeMap`，而 `notations` 是这个文档类型描述的表示法的 `NamedNodeMap`。因为浏览器中的文档通常是 HTML 或 XHTML 文档类型，所以 `entities` 和 `notations` 列表为空。​（这个对象只包含行内声明的文档类型。​）无论如何，只有 `name` 属性是有用的。这个属性包含文档类型的名称，即紧跟在 `<!DOCTYPE` 后面的那串文本。比如下面的 HTML 4.01 严格文档类型：
 
 ```html
 <!DOCTYPE html PUBLIC "-// W3C// DTD HTML 4.01// EN" "http:// www.w3.org/TR/html4/strict.dtd">
@@ -649,7 +620,7 @@ console.log(element.childNodes.length) // 2
 在所有节点类型中，`DocumentFragment` 类型是唯一一个在标记中没有对应表示的类型。`DOM` 将文档片段定义为 “轻量级” 文档，能够包含和操作节点，却没有完整文档那样额外的消耗。`DocumentFragment` 节点具有以下特征：
 
 ❑ `nodeType` 等于 11；<br />
-❑ `nodeName` 值为 “#document-fragment”；<br />
+❑ `nodeName` 值为 `#document-fragment`；<br />
 ❑ `nodeValue` 值为 `null`；<br />
 ❑ `parentNode` 值为 `null`；<br />
 ❑ 子节点可以是 `Element`、`ProcessingInstruction`、`Comment`、`Text`、`CDATASection` 或 `EntityReference`。
@@ -664,7 +635,7 @@ let fragment = document.createDocumentFragment()
 
 ### 14.1.9 `Attr` 类型
 
-元素的属性在 `DOM` 中通过 `Attr` 类型表示<span style="color: #e74c3c;">【修正】原内容有误，已改为：元素的属性在 `DOM` 中通过 `Attr` 类型表示</span>。`Attr` 类型构造函数和原型在所有浏览器中都可以直接访问。技术上讲，属性是存在于元素 `attributes` 属性中的节点。`Attr` 节点具有以下特征：
+元素的属性在 `DOM` 中通过 `Attr` 类型表示。`Attr` 类型构造函数和原型在所有浏览器中都可以直接访问。技术上讲，属性是存在于元素 `attributes` 属性中的节点。`Attr` 节点具有以下特征：
 
 ❑ `nodeType` 等于 2；<br />
 ❑ `nodeName` 值为属性名；<br />
@@ -712,7 +683,7 @@ document.body.appendChild(script)
 
 ```javascript
 let script = document.createElement('script')
-script.appendChild(document.createTextNode('function sayHi(){alert(\'hi\'); }'))
+script.appendChild(document.createTextNode("function sayHi(){alert('hi'); }"))
 document.body.appendChild(script)
 ```
 
@@ -720,7 +691,80 @@ document.body.appendChild(script)
 通过 `innerHTML` 属性创建的 `<script>` 元素永远不会执行。浏览器会尽责地创建 `<script>` 元素，以及其中的脚本文本，但解析器会给这个 `<script>` 元素打上永不执行的标签。只要是使用 `innerHTML` 创建的 `<script>` 元素，以后也没有办法强制其执行。
 :::
 
-[动态执行 JS](../5.动态执行JS.md)<a href="https://blog.csdn.net/qq_36081714/article/details/144576161" v-if="false">动态执行 JS</a>
+#### 动态执行 `JS` 的几种方式
+
+除了上面插入 `<script>` 的两种写法，把一段字符串当作代码执行，常见还有四种做法。它们的差别集中在两点：**同步还是异步**，以及**在哪个作用域里执行**。
+
+| 方式                   | 执行时机 | 作用域     |
+| :--------------------- | :------- | :--------- |
+| `eval(code)`           | 同步     | 当前作用域 |
+| `setTimeout(code, 0)`  | 异步     | 全局作用域 |
+| `new Function(code)()` | 同步     | 全局作用域 |
+| 创建 `<script>` 元素   | 同步     | 全局作用域 |
+
+下面用同一段代码对比这四种方式：`a` 是全局变量，`exec()` 内部又声明了一个同名的局部变量。
+
+**1. `eval()`**
+
+同步执行，直接调用时在当前作用域内求值，因此能读写 `exec()` 里的局部 `a`。
+
+```javascript
+var a = 1
+function exec(code) {
+  var a = 2
+  eval(code)
+}
+exec("console.log('a', a)") // 2
+console.log('sync')
+```
+
+**2. `setTimeout()`**
+
+把字符串交给定时器，异步执行，此时已经回到全局作用域，读到的是全局 `a`。
+
+```javascript
+var a = 1
+function exec(code) {
+  var a = 2
+  setTimeout(code, 0)
+}
+
+exec("console.log('a', a)") // 1
+console.log('sync') // 先于上一行输出
+```
+
+**3. `new Function()`**
+
+同步执行。函数体在独立的作用域中运行，且不形成闭包，因此只能访问全局变量。
+
+```javascript
+var a = 1
+function exec(code) {
+  var a = 2
+  const fn = new Function(code)
+  fn()
+}
+
+exec("console.log('a', a)") // 1
+console.log('sync')
+```
+
+**4. 创建 `<script>` 元素**
+
+同步执行，脚本元素在全局作用域中运行。
+
+```javascript
+var a = 1
+function exec(code) {
+  var a = 2
+  const script = document.createElement('script')
+  script.text = code
+  document.body.appendChild(script)
+}
+
+exec("console.log('a', a)") // 1
+console.log('sync')
+```
 
 ### 14.2.2 动态样式{#动态样式}
 
@@ -804,9 +848,9 @@ tbody.rows[1].cells[1].appendChild(document.createTextNode('Cell2,2'))
 document.body.appendChild(table)
 ```
 
-### 14.2.4 使用 `NodeList`
+### 14.2.4 使用 `NodeList`{#使用-nodelist}
 
-理解 `NodeList` 对象和相关的 `NamedNodeMap`、`HTMLCollection`，是理解 `DOM` 编程的关键。这 3 个集合类型都是 “实时的”​，意味着文档结构的变化会实时地在它们身上反映出来，因此它们的值始终代表最新的状态。实际上，`NodeList` 就是基于 `DOM` 文档的实时查询。例如，下面的代码会导致无穷循环：
+理解 `NodeList` 对象和相关的 `NamedNodeMap`、`HTMLCollection`，是理解 `DOM` 编程的关键。这几类集合多数是 “实时” 的：文档结构一变，它们的内容立刻跟着变，值始终代表最新状态；但也有例外，`querySelectorAll()` 返回的 `NodeList` 只是调用那一刻的静态快照。对于实时集合，可以把它理解成基于 `DOM` 文档的一次实时查询。例如，下面的代码会导致无穷循环：
 
 ```javascript
 let divs = document.getElementsByTagName('div')
@@ -836,6 +880,68 @@ for (let i = divs.length - 1; i >= 0; --i) {
   document.body.appendChild(div)
 }
 ```
+
+:::info `NodeList` 和 `HTMLCollection` 的区别
+
+一、`NodeList`：文档节点的集合，只能通过索引获取
+
+1.  获取 `NodeList` 对象的方法：<br />
+    （1）一些旧版本浏览器中的方法(如 `getElementsByClassName()`)，返回的是 `NodeList` 对象，而不是 `HTMLCollection` 对象。<br />
+    （2）所有浏览器的 `Node.childNodes` 属性返回的是 `NodeList` 对象。<br />
+    （3）大部分浏览器的 `document.querySelectorAll()` 返回 `NodeList` 对象。
+
+2.  `NodeList` 对象中的属性和方法：<br />
+    （1）`item()` —— 返回某个元素基于文档树的索引 <br />
+    （2）`length` —— 返回 `NodeList` 的节点数量。<br />
+    （3）`NodeList.forEach()` 方法用于遍历 `NodeList` 的所有成员。它接受一个回调函数作为参数，每一轮遍历就执行一次这个回调函数，用法与数组实例的 `forEach` 方法完全一致。<br />
+    （4）`NodeList.keys()`/`values()`/`entries()` —— 这三个方法都返回一个 ES6 的遍历器对象，可以通过 `for...of` 循环遍历获取每一个成员的信息。
+
+二、`HTMLCollection`：`html` 元素的集合，可以通过 `id`、`name` 或索引获取
+
+3.  `HTMLCollection` 对象中的属性和方法：<br />
+    （1）`item(index)` —— 返回 `HTMLCollection` 中指定索引的元素，不存在返回 `null`。<br />
+    （2）`length`（只读）—— 返回 `HTMLCollection` 中元素的数量。
+
+三、`HTMLCollection` 与 `NodeList` 的区别
+
+1. `NodeList` 分静态与实时两类：`querySelectorAll()` 返回的是静态集合，不受 `DOM` 树节点增删的影响，相当于快照；`Node.childNodes` 返回的则是实时集合，节点增删会同步反映。但两类集合里装的都是真实节点，节点内部内容（如 `innerHTML`）的修改始终能读到。
+2. `HTMLCollection` 是动态绑定的，是一个动态集合，`DOM` 树发生变化，`HTMLCollection` 也会随之变化，节点的增删是敏感的。只有 `NodeList` 能装文本节点、注释节点这类非元素节点。
+3. `HTMLCollection` 元素可以通过 `name`、`id` 或 `index` 索引来获取。`NodeList` 只能通过 `index` 索引来获取。
+4. `HTMLCollection` 和 `NodeList` 本身无法使用数组的方法：`pop()`、`push()`、`join()` 等。除非你把他转为一个数组，你使用上面所介绍的方法将其转换为数组。
+
+四、实时还是静态，由获取它的 `API` 决定，不由类型名决定
+
+| 获取方式                                                                  | 返回类型         | 成员清单 |
+| :------------------------------------------------------------------------ | :--------------- | :------- |
+| `getElementsByTagName()`、`getElementsByClassName()`                      | `HTMLCollection` | 实时     |
+| `element.children`、`document.forms`、`document.images`、`document.links` | `HTMLCollection` | 实时     |
+| `Node.childNodes`                                                         | `NodeList`       | 实时     |
+| `document.getElementsByName()`                                            | `NodeList`       | 实时     |
+| `querySelectorAll()`（在 `document` 或元素上调用都一样）                  | `NodeList`       | 静态     |
+
+把握三个要点：
+
+- “实时 / 静态” 描述的是**集合的成员清单**是否重新计算，与节点本身无关。集合里存的始终是真实节点的引用，不是副本，所以通过集合元素读到的属性值永远是该节点当下的值。
+- 静态集合只在成员清单上冻结：新增节点不会进入集合，节点被移除或不再匹配也不会从集合里掉出去。但集合项指向的仍是原来的真实节点，即便它已经脱离文档，依旧可读可写。要拿到最新名单，只能再调用一次 `querySelectorAll()` 等查询方法。
+- `HTMLCollection` 基本都是实时的，因为它的索引访问每次都会按当前节点树重新计算；`NodeList` 才有实时、静态两种。
+
+```javascript
+const list = document.querySelectorAll('.item') // 静态快照，此时 1 个
+const el = list[0]
+
+el.className = 'item active'
+console.log(list.length, list[0].className) // 1 'item active'
+
+const extra = document.createElement('div')
+extra.className = 'item'
+document.body.appendChild(extra)
+console.log(list.length) // 仍是 1，新节点不会进集合
+
+el.remove()
+console.log(list.length, list[0].isConnected) // 1 false，成员还在，但已脱离文档
+```
+
+:::
 
 ## 14.3 `MutationObserver` 接口
 
@@ -919,17 +1025,17 @@ document.body.className = 'baz'
 
 下表列出了 `MutationRecord` 实例的属性。
 
-|        属性        |                                                                                                         说明                                                                                                         |
-| :----------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-|       target       |                                                                                                 被修改影响的目标节点                                                                                                 |
-|        type        |                                                                        字符串，表示变化的类型: 'attributes'、'characterData' 或 'childList'。                                                                        |
-|      oldValue      | 如果在 MutationObserverInit 对象中启用（attributeOldValue 或 characterDataOldValue 为 true），"attributes" 或 "characterData" 的变化事件会设置这个属性为被替代的值，"childList" 类型的变化始终将这个属性设置为 null |
-|   attributeName    |                                                             对于 "attributes" 类型的变化，这里保存被修改属性的名字，其他变化事件会将这个属性设置为 null                                                              |
-| attributeNamespace |                                                       对于使用了命名空间的 "attributes" 类型的变化，这里保存修改属性的名字，其他变化事件将这个属性设置为 null                                                        |
-|     addedNodes     |                                                                  对于 "childList" 类型的变化，返回包含变化中添加节点的 NodeList，默认为空 NodeList                                                                   |
-|    removedNodes    |                                                                  对于 "childList" 类型的变化，返回包含变化中移除节点的 NodeList，默认为空 NodeList                                                                   |
-|  previousSibling   |                                                                       对于 "childList" 类型的变化，返回变化节点的前一个同胞 Node，默认为 null                                                                        |
-|    nextSibling     |                                                                       对于 "childList" 类型的变化，返回变化节点的后一个同胞 Node，默认为 null                                                                        |
+| 属性                 | 说明                                                                                                                                                                                                                              |
+| :------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `target`             | 被修改影响的目标节点                                                                                                                                                                                                              |
+| `type`               | 字符串，表示变化的类型：`'attributes'`、`'characterData'` 或 `'childList'`。                                                                                                                                                      |
+| `oldValue`           | 如果在 `MutationObserverInit` 对象中启用（`attributeOldValue` 或 `characterDataOldValue` 为 `true`），`'attributes'` 或 `'characterData'` 的变化事件会把这个属性设置为被替代的值；`'childList'` 类型的变化始终将它设置为 `null`。 |
+| `attributeName`      | 对于 `'attributes'` 类型的变化，这里保存被修改属性的名字，其他变化事件会将这个属性设置为 `null`。                                                                                                                                 |
+| `attributeNamespace` | 对于使用了命名空间的 `'attributes'` 类型的变化，这里保存被修改属性的命名空间，其他变化事件将这个属性设置为 `null`。                                                                                                               |
+| `addedNodes`         | 对于 `'childList'` 类型的变化，返回包含变化中添加节点的 `NodeList`，默认为空 `NodeList`。                                                                                                                                         |
+| `removedNodes`       | 对于 `'childList'` 类型的变化，返回包含变化中移除节点的 `NodeList`，默认为空 `NodeList`。                                                                                                                                         |
+| `previousSibling`    | 对于 `'childList'` 类型的变化，返回变化节点的前一个同胞 `Node`，默认为 `null`。                                                                                                                                                   |
+| `nextSibling`        | 对于 `'childList'` 类型的变化，返回变化节点的后一个同胞 `Node`，默认为 `null`。                                                                                                                                                   |
 
 传给回调函数的第二个参数是观察变化的 `MutationObserver` 的实例。
 
@@ -1007,15 +1113,15 @@ setTimeout(() => {
 
 下表列出了 `MutationObserverInit` 对象的属性。
 
-|         属性          |                                                                             说明                                                                              |
-| :-------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------: |
-|        subtree        | 布尔值，表示除了目标节点，是否观察目标节点的子树（后代）<br />如果是 false，则只观察目标节点的变化；如果是 true，则观察目标节点及其整个子树<br />默认为 false |
-|      attributes       |                                                     布尔值，表示是否观察目标节点的属性变化，默认为 false                                                      |
-|    attributeFilter    |                    字符串数组，表示要观察哪些属性的变化<br />把这个值设置为 true 也会将 attributes 的值转换为 true<br />默认为观察所有属性                    |
-|   attributeOldValue   |               布尔值，表示 MutationRecord 是否记录变化之前的属性值<br />把这个值设置为 true 也会将 attributes 的值转换为 true<br />默认为 false               |
-|     characterData     |                                                    布尔值，表示修改字符数据是否触发变化事件，默认为 false                                                     |
-| characterDataOldValue |            布尔值，表示 MutationRecord 是否记录变化之前的字符数据<br />把这个值设置为 true 也会将 characterData 的值转换为 true<br />默认为 false             |
-|       childList       |                                                布尔值，表示修改目标节点的子节点是否触发变化事件，默认为 false                                                 |
+| 属性                    | 说明                                                                                                                                                                |
+| :---------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `subtree`               | 布尔值，表示除了目标节点，是否观察目标节点的子树（后代）<br />如果为 `false`，则只观察目标节点的变化；如果为 `true`，则观察目标节点及其整个子树<br />默认为 `false` |
+| `attributes`            | 布尔值，表示是否观察目标节点的属性变化，默认为 `false`                                                                                                              |
+| `attributeFilter`       | 字符串数组，表示要观察哪些属性的变化<br />把这个值设置为 `true` 也会将 `attributes` 的值转换为 `true`<br />默认为观察所有属性                                       |
+| `attributeOldValue`     | 布尔值，表示 `MutationRecord` 是否记录变化之前的属性值<br />把这个值设置为 `true` 也会将 `attributes` 的值转换为 `true`<br />默认为 `false`                         |
+| `characterData`         | 布尔值，表示修改字符数据是否触发变化事件，默认为 `false`                                                                                                            |
+| `characterDataOldValue` | 布尔值，表示 `MutationRecord` 是否记录变化之前的字符数据<br />把这个值设置为 `true` 也会将 `characterData` 的值转换为 `true`<br />默认为 `false`                    |
+| `childList`             | 布尔值，表示修改目标节点的子节点是否触发变化事件，默认为 `false`                                                                                                    |
 
 :::tip 注意
 在调用 `observe()` 时，`MutationObserverInit` 对象中的 `attribute`、`characterData` 和 `childList` 属性必须至少有一项为 `true`（无论是直接设置这几个属性，还是通过设置 `attributeOldValue` 等属性间接导致它们的值转换为 `true`）​。否则会抛出错误，因为没有任何变化事件可能触发回调。
