@@ -306,8 +306,6 @@ for (i = 0, len = myDiv.style.length; i < len; i++) {
 }
 ```
 
-<span style="color: #e74c3c;">【修正】原文模板字符串为 `${value}`，无法输出属性名，已改为 `${prop}: ${value}`。</span>
-
 `getPropertyValue()` 方法返回 CSS 属性值的字符串表示。如果需要更多信息，则可以通过 `getPropertyCSSValue()` 获取 `CSSValue` 对象。这个对象有两个属性：`cssText` 和 `cssValueType`。前者的值与 `getPropertyValue()` 方法返回的值一样；后者是一个数值常量，表示当前值的类型（0 代表继承的值，1 代表原始值，2 代表列表，3 代表自定义值）。
 
 `removeProperty()` 方法用于从元素样式中删除指定的 CSS 属性。使用这个方法删除属性意味着会应用该属性的默认（从其他样式表层叠继承的）样式。
@@ -346,8 +344,6 @@ myDiv.style.removeProperty('border')
   </body>
 </html>
 ```
-
-<span style="color: #e74c3c;">【修正】原文文档类型声明为 `<! DOCTYPE html>`，标签内有空格，已改为 `<!DOCTYPE html>`。</span>
 
 ### 16.2.2 操作样式表
 
@@ -455,19 +451,17 @@ sheet.deleteRule(0) // 使用 DOM 方法
 - `offsetTop`，元素上边框外侧距离包含元素上边框内侧的像素数。
 - `offsetWidth`，元素在水平方向上占用的像素尺寸，包括它的宽度、垂直滚动条宽度（如果可见）和左、右边框的宽度。
 
-![offset](./images/offset.png)
+![offset](./images/16/offset.png)
 
 :::tip 注意
 所有这些偏移尺寸属性都是只读的，每次访问都会重新计算。因此，应该尽量减少查询它们的次数。比如把查询的值保存在变量中，就可以避免影响性能。
 :::
 
-<span style="color: #f39c12;">【修正】原文 “保存在局量中” 疑为笔误，已改为 “保存在变量中”。</span>
-
 #### 2. 客户端尺寸
 
 `clientWidth` 是内容区宽度加左、右内边距宽度，`clientHeight` 是内容区高度加上、下内边距高度。
 
-![client](./images/client.png)
+![client](./images/16/client.png)
 
 客户端尺寸实际上就是元素内部的空间，因此不包含滚动条占用的空间。这两个属性最常用于确定浏览器视口尺寸，即检测 `document.documentElement` 的 `clientWidth` 和 `clientHeight`。这两个属性表示视口（`<html>` 或 `<body>` 元素）的尺寸。
 
@@ -482,7 +476,7 @@ sheet.deleteRule(0) // 使用 DOM 方法
 - `scrollTop`，内容区顶部隐藏的像素数，设置这个属性可以改变元素的滚动位置。
 - `scrollWidth`，没有滚动条出现时，元素内容的总宽度。
 
-![scroll](./images/scroll.png)
+![scroll](./images/16/scroll.png)
 
 `scrollWidth` 和 `scrollHeight` 可以用来确定给定元素内容的实际尺寸。
 
@@ -490,7 +484,7 @@ sheet.deleteRule(0) // 使用 DOM 方法
 
 浏览器在每个元素上都暴露了 `getBoundingClientRect()` 方法，返回一个 `DOMRect` 对象，包含 6 个属性：`left`、`top`、`right`、`bottom`、`height` 和 `width`。这些属性给出了元素在页面中相对于视口的位置。
 
-![getBoundingClientRect](./images/getBoundingClientRect.png)
+![getBoundingClientRect](./images/16/getBoundingClientRect.png)
 
 ## 16.3 遍历
 
@@ -544,8 +538,6 @@ let filterFn = function (node) {
 let iterator2 = document.createNodeIterator(root, NodeFilter.SHOW_ELEMENT, filterFn, false)
 ```
 
-<span style="color: #e74c3c;">【修正】同一代码块内原文重复用 `let` 声明了 `filter` 和 `iterator`，会报重复声明错误，已改为 `filterFn` 和 `iterator2`。</span>
-
 要创建一个简单的遍历所有节点的 `NodeIterator`，可以使用以下代码：
 
 ```javascript
@@ -553,8 +545,6 @@ let iterator = document.createNodeIterator(document, NodeFilter.SHOW_ALL, null, 
 ```
 
 `NodeIterator` 的两个主要方法是 `nextNode()` 和 `previousNode()`。`nextNode()` 方法在 DOM 子树中以深度优先方式前进一步，而 `previousNode()` 则是在遍历中后退一步。创建 `NodeIterator` 对象的时候，会有一个内部指针指向根节点，因此第一次调用 `nextNode()` 返回的是根节点。当遍历到达 DOM 树最后一个节点时，`nextNode()` 返回 `null`。`previousNode()` 方法也是类似的。当遍历到达 DOM 树最后一个节点时，调用 `previousNode()` 返回遍历的根节点后，再次调用也会返回 `null`。
-
-<span style="color: #e74c3c;">【修正】原文为 “以深度优先方式进前一步”，语序有误，已改为 “前进一步”。</span>
 
 ```html
 <div id="div1">
@@ -593,8 +583,6 @@ let iterator = document.createNodeIterator(document, NodeFilter.SHOW_ALL, null, 
 </script>
 ```
 
-<span style="color: #e74c3c;">【修正】原文第二段中 `filter` 未声明、`node` 重复声明，已改为 `let filter` 并复用 `node`。</span>
-
 ### 16.3.2 TreeWalker
 
 `TreeWalker` 是 `NodeIterator` 的高级版。除了包含同样的 `nextNode()`、`previousNode()` 方法，`TreeWalker` 还添加了如下在 DOM 结构中向不同方向遍历的方法。
@@ -619,8 +607,6 @@ while (node !== null) {
   node = walker.nextNode()
 }
 ```
-
-<span style="color: #e74c3c;">【修正】原文此处调用的是 `iterator.nextNode()`，与上一步创建的 `walker` 不一致，已改为 `walker.nextNode()`。</span>
 
 不同的是，节点过滤器（`filter`）除了可以返回 `NodeFilter.FILTER_ACCEPT` 和 `NodeFilter.FILTER_SKIP`，还可以返回 `NodeFilter.FILTER_REJECT`。在使用 `TreeWalker` 时，`NodeFilter.FILTER_SKIP` 表示跳过节点，访问子树中的下一个节点，而 `NodeFilter.FILTER_REJECT` 则表示跳过该节点以及该节点的整个子树。
 
@@ -663,8 +649,6 @@ let range = document.createRange()
 - `endContainer`，范围终点所在的节点（选区中最后一个子节点的父节点）。
 - `endOffset`，范围终点在 `endContainer` 中的偏移量（与 `startOffset` 中偏移量的含义相同）。
 - `commonAncestorContainer`，文档中以 `startContainer` 和 `endContainer` 为后代的最深的节点。
-
-<span style="color: #e74c3c;">【修正】原文 `endOffset` 的解释写成了 “范围起点在 startContainer 中的偏移量”，已改为 “范围终点在 endContainer 中的偏移量”。</span>
 
 ### 16.4.2 简单选择
 
@@ -829,8 +813,6 @@ console.log(range.collapsed) // 输出 true
   console.log(range.collapsed) // true
 </script>
 ```
-
-<span style="color: #e74c3c;">【修正】原文第二个方法调用为 `range.setStartBefore(p2)`，与上一行重复设置起点，已改为 `range.setEndBefore(p2)`。</span>
 
 ### 16.4.7 范围比较
 
