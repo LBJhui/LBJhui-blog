@@ -34,8 +34,6 @@ requestAnimationFrame(updateProgress)
 
 传给 `requestAnimationFrame()` 的函数实际上可以接收一个参数，此参数是一个 `DOMHighResTimeStamp` 的实例（比如 `performance.now()` 返回的值），表示下次重绘的时间。这一点非常重要：`requestAnimationFrame()` 实际上把重绘任务安排在了未来一个已知的时间点上，而且通过这个参数告诉了开发者。基于这个参数，就可以更好地决定如何调优动画了。
 
-<span style="color: #e74c3c;">【修正】原内容有误，已将 `DOMHighRes-TimeStamp` 改为规范中的类型名 `DOMHighResTimeStamp`（该类型名不带连字符）。</span>
-
 ### 18.1.4 cancelAnimationFrame
 
 与 `setTimeout()` 类似，`requestAnimationFrame()` 也返回一个请求 ID，可以用于通过另一个方法 `cancelAnimationFrame()` 来取消重绘任务。
@@ -81,8 +79,6 @@ window.addEventListener('scroll', () => {
 })
 ```
 
-<span style="color: #e74c3c;">【修正】原内容有误，已将 `letenabled = true` 改为 `let enabled = true`；并把原来挤在同一代码块中的示例拆成 “优化前” 与 “优化后” 两段，避免 `expensiveOperation` 被重复声明。</span>
-
 ## 18.2 基本的画布功能
 
 创建 `<canvas>` 元素时至少要设置其 `width` 和 `height` 属性，这样才能告诉浏览器在多大面积上绘图。出现在开始和结束标签之间的内容是后备数据，会在浏览器不支持 `<canvas>` 元素时显示。
@@ -120,8 +116,6 @@ window.addEventListener('scroll', () => {
 ### 18.3.1 填充和描边
 
 填充和描边分别由 `fillStyle` 和 `strokeStyle` 属性控制：前者指定填充形状内部的颜色、渐变或图案，后者指定描边线条的颜色、渐变或图案。
-
-<span style="color: #3498db;">【补充】增加了：`fillStyle` 与 `strokeStyle` 的具体作用，原文此处只有两个属性名、缺少解释。</span>
 
 ### 18.3.2 绘制矩形
 
@@ -215,8 +209,6 @@ if (drawing.getContext) {
 ❑ `font`：以 CSS 语法指定的字体样式、大小、字体族等，比如 `'10px Arial'`。<br />
 ❑ `textAlign`：指定文本的对齐方式，可能的值包括 `'start'`、`'end'`、`'left'`、`'right'` 和 `'center'`。推荐使用 `'start'` 和 `'end'`，不使用 `'left'` 和 `'right'`，因为前者无论在从左到右书写的语言还是从右到左书写的语言中含义都更明确。<br />
 ❑ `textBaseline`：指定文本的基线，可能的值包括 `'top'`、`'hanging'`、`'middle'`、`'alphabetic'`、`'ideographic'` 和 `'bottom'`。
-
-<span style="color: #e74c3c;">【修正】原内容有误，已将 `textBaseLine` 改为 `textBaseline`，与代码示例中的 `context.textBaseline` 保持一致。</span>
 
 ```javascript
 // 正常
@@ -413,8 +405,6 @@ let imageData = context.getImageData(10, 5, 50, 50)
 
 2D 上下文中绘制的所有内容都会应用两个属性：`globalAlpha` 和 `globalCompositeOperation`，其中，`globalAlpha` 属性是一个范围在 0~1 的值（包括 0 和 1），用于指定所有绘制内容的透明度，默认值为 1。如果所有后来的绘制都需要使用同样的透明度，那么可以将 `globalAlpha` 设置为适当的值，执行绘制，然后再把 `globalAlpha` 恢复为默认值 1。
 
-<span style="color: #e74c3c;">【修正】原内容有误，已将 `globalAlpha` 的默认值由 0 改为 1（0 表示完全透明，默认值应为 1，即完全不透明），“重置”时的取值同样改为 1；属性名 `globalCompositionOperation` 也已改为 `globalCompositeOperation`。</span>
-
 ```javascript
 // 绘制红色矩形
 context.fillStyle = '#ff0000'
@@ -477,8 +467,6 @@ if (drawing.getContext) {
 }
 ```
 
-<span style="color: #e74c3c;">【修正】原内容有误，WebGL 1.0 的上下文名是 `'webgl'` 而不是 `'webgl1'`，与上面示例中的 `getContext('webgl')` 一致。</span>
-
 ### 18.4.2 WebGL 基础
 
 可以在调用 `getContext()` 取得 WebGL 上下文时指定一些选项。这些选项通过一个参数对象传入，选项就是参数对象的一个或多个属性。
@@ -496,8 +484,6 @@ if (drawing.getContext) {
 
 如果你熟悉 OpenGL，那么可能知道用于操作的各种常量。这些常量在 OpenGL 中的名字以 `GL_` 开头。在 WebGL 中，context 对象上的常量则不包含 `GL_` 前缀。例如，`GL_COLOR_BUFFER_BIT` 常量在 WebGL 中要这样访问 `gl.COLOR_BUFFER_BIT`。WebGL 以这种方式支持大部分 OpenGL 常量（少数常量不支持）。
 
-<span style="color: #e74c3c;">【修正】原内容有误，已将 “GL\*” 改为 `GL_`（OpenGL 常量前缀为 `GL_`，如 `GL_COLOR_BUFFER_BIT`）。</span>
-
 #### 2. 方法命名
 
 OpenGL（同时也是 WebGL）中的很多方法会包含相关的数据类型信息。接收不同类型和不同数量参数的方法，会通过方法名的后缀体现这些信息。表示参数数量的数字（1~4）在先，表示数据类型的字符串（“f” 表示浮点数，“i” 表示整数）在后。比如，`gl.uniform4f()` 的意思是需要 4 个浮点数值参数，而 `gl.uniform3i()` 表示需要 3 个整数值参数。
@@ -514,8 +500,6 @@ gl.clear(gl.COLOR_BUFFER_BIT)
 ```
 
 以上代码把清理颜色缓冲区的值设置为黑色，然后调用 `clear()` 方法，这个方法相当于 OpenGL 中的 `glClear()` 方法。参数 `gl.COLOR_BUFFER_BIT` 告诉 WebGL 使用之前定义的颜色填充画布。通常，所有绘图操作之前都需要先清除绘制区域。
-
-<span style="color: #3498db;">【补充】增加了：原文此处为 “然后调用 方法，这个方法相当于 OpenGL 中的 方法”，缺失的方法名已补为 `clear()` 和 `glClear()`。</span>
 
 #### 4. 视口与坐标
 
@@ -569,8 +553,6 @@ gl.drawArrays(gl.TRIANGLES, 0, vertexSetCount)
 ```
 
 这段代码中，`vertices` 共 6 个值，每个顶点占 2 个值，所以顶点数是 3。`gl.drawArrays(gl.TRIANGLES, 0, vertexSetCount)` 表示从第 0 个顶点开始取 3 个顶点，按 `gl.TRIANGLES` 的方式（每 3 个顶点组成一个三角形）绘制。第一个参数还可以取 `gl.POINTS`、`gl.LINES`、`gl.LINE_STRIP`、`gl.LINE_LOOP`、`gl.TRIANGLE_STRIP` 或 `gl.TRIANGLE_FAN` 等图元类型。
-
-<span style="color: #3498db;">【补充】增加了：本节原文只有标题，正文按缓冲区的创建、绑定、写入与顶点属性描述补全，并补充了绘制三角形的示例。</span>
 
 #### 6. 错误
 
@@ -770,5 +752,3 @@ gl.readPixels(0, 0, 100, 100, gl.RGBA, gl.UNSIGNED_BYTE, pixels)
 `pixels` 必须是类型化数组，长度按 “宽 × 高 × 每个像素的字节数” 计算；用 `gl.RGBA` 和 `gl.UNSIGNED_BYTE` 时每个像素占 4 个字节，依次是红、绿、蓝和透明度。
 
 坐标原点在左下角，y 方向与网页坐标系相反，读取结果通常是上下颠倒的，需要自行翻转。跨域图像污染画布后调用 `readPixels()` 会抛出安全错误，可用 `gl.getError()` 或 try/catch 处理。
-
-<span style="color: #3498db;">【补充】增加了：18.4.2 的 “6. 错误” 以及 18.4.3 着色器、18.4.4 纹理与绘制图像、18.4.5 读取像素，原文只写到缓冲区的标题，后续小节缺失。</span>
