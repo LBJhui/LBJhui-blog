@@ -51,6 +51,28 @@ for (const worker of workers) {
 
 为解决这个问题，Atomics API 应运而生。Atomics API 可以保证 `SharedArrayBuffer` 上的 JavaScript 操作是线程安全的。
 
+`SharedArrayBuffer` 并不是随取随用。它曾因 Spectre 漏洞被所有主流浏览器临时禁用（攻击者可以借助高精度计时器从共享内存里侧信道读取数据），如今恢复的前提是页面处于 “跨源隔离”（cross-origin isolated）状态，即响应头同时包含以下两项：
+
+```
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+```
+
+两个头缺一不可，缺失时 `SharedArrayBuffer` 构造函数在页面上根本不存在，`typeof SharedArrayBuffer` 会得到 `'undefined'`，上面这段例子连跑都跑不起来。本地试验时可以在构建工具的 dev server 里加这两个头，例如 Vite 的配置：
+
+```javascript
+export default defineConfig({
+  server: {
+    headers: {
+      'Cross-Origin-Opener-Policy': 'same-origin',
+      'Cross-Origin-Embedder-Policy': 'require-corp'
+    }
+  }
+})
+```
+
+开启跨源隔离也有代价：页面里所有跨域子资源（图片、脚本、iframe）都必须返回 `Cross-Origin-Resource-Policy` 头或以 CORS 方式加载，否则会被拦截。这也是很多站点宁可不用 `SharedArrayBuffer` 的原因。
+
 ### 20.1.2 原子操作基础
 
 `Atomics` 是一个命名空间对象，所有原子操作都以静态方法的形式挂在它上面，不依赖任何实例。这些方法大致可以分为三类：
@@ -284,6 +306,25 @@ setTimeout(() => Atomics.notify(view, 0, 1), 1000)
 ```
 
 `Atomics.isLockFree()` 方法在高性能算法中可以用来确定是否有必要获取锁。
+
+### 20.1.3 什么时候真的需要 Atomics
+
+日常写的页面代码几乎碰不到 Atomics，原因不在于它难用，而在于同时满足下面三个条件的机会很少：
+
+❑ 存在真并发：至少两个工作线程，或主线程与工作线程同时访问同一块内存；<br />
+❑ 共享的是大数据：`postMessage` 走结构化克隆，传递 TypedArray 要整份复制，数据量大到复制成本不可接受时，共享内存才划算；<br />
+❑ 线程间需要频繁同步：共享标志位、累加计数、队列读写位置等，短时间内就要来回交互。
+
+三条同时成立时，Atomics 才从 “用不到” 变成 “不用就错”。典型场景有四类：
+
+❑ 工作线程池并行处理同一块大数组：图像滤镜、视频解码、物理模拟、矩阵运算，每个线程划分区间计算，汇总结果必须用 `Atomics.add()`；<br />
+❑ 绕开 `postMessage` 的拷贝开销：游戏每帧同步位置、实时音频缓冲、增量渲染的大缓冲区，共享内存是零拷贝的；<br />
+❑ 实现无锁数据结构：多生产者/多消费者环形队列、双缓冲（写满一块后原子交换指针再切换），靠 `load()`、`store()` 和 `compareExchange()` 拼出来；<br />
+❑ 主线程与工作线程的握手：工作线程用 `Atomics.wait()` 睡在某个位置，主线程准备好数据后用 `Atomics.notify()` 唤醒它，避免轮询空转。
+
+有两点容易被忽略。其一，`Atomics.wait()` 在主线程调用会抛 `TypeError`，浏览器不允许阻塞 UI 线程，它只能在工作线程里使用；其二，Atomics 保证的是单个内存位置上的单次操作不可分割，一段包含多条语句的业务逻辑（比如 “先读余额，再判断，最后扣减”）仍然要自己用 `compareExchange()` 搭锁，否则照样会被打断。
+
+和数据库里那把锁相比，差别在于粒度与成本：数据库的锁表、锁行保护的是一个事务，跨越多条语句乃至多次网络往返；Atomics 保护的是一条指令，执行完即释放，既没有持锁期间的开销，也不会出现死锁（除非你自己用 CAS 造锁）。可以粗略地把 `Atomics.add()` 理解成 “这条语句自带行锁且立即提交”，而真正意义上的 “加锁等待、解锁唤醒” 是由 `Atomics.wait()` 与 `Atomics.notify()` 承担的，也就是 20.1.2 第 4 小节里 Futex 加锁的做法。
 
 ## 20.2 跨上下文消息
 
