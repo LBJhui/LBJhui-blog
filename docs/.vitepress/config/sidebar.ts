@@ -20,6 +20,7 @@ const mergeSideBarMap: MergeSideBarConfig = new Map([
     ]
   ],
   ['engineering', [{ file: 'webpack', text: 'webpack' }]],
+  ['interview', [{ file: 'Leetcode', text: 'LeetCode 题解' }]],
   [
     'browser&network',
     [
