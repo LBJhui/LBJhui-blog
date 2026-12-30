@@ -66,6 +66,14 @@ img {
 .custom-mermaid-container svg {
   margin: auto;
 }
+/* 首页分类卡片：线性 SVG 图标 */
+.VPFeature .icon {
+  color: var(--vp-c-brand-1);
+}
+.VPFeature .icon svg {
+  width: 24px;
+  height: 24px;
+}
 .vp-doc table {
   width: fit-content;
   max-width: 100%;

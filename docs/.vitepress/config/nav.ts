@@ -23,8 +23,7 @@ const nav: NavItem[] = [
       { text: '浏览器和网络', link: navLinkMap.get('browser&network') as string },
       { text: '妙码', link: navLinkMap.get('miaoma') as string },
       { text: '微信环境', link: navLinkMap.get('wx') as string },
-      { text: '业务场景', link: navLinkMap.get('work') as string },
-      { text: '全栈养成记', link: '/website/advancement/plan/全栈养成记' }
+      { text: '业务场景', link: navLinkMap.get('work') as string }
     ]
   },
   {
