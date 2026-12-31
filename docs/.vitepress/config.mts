@@ -50,6 +50,21 @@ export default withMermaid(
       }
     },
     base: BASE,
+    vite: {
+      plugins: [
+        // 修 VitePress 1.5 的 HMR 崩溃：改 docs/website 下的 md 时，staticData 插件会把
+        // moduleGraph 里查不到的模块（getModuleById 返回 undefined）直接 push 进 ctx.modules，
+        // vite 在 propagateUpdate 里读 node.id 就抛 "Cannot read properties of undefined
+        // (reading 'id')"，页面弹错误遮罩、只能强刷。这里用最后一道 hook 把空项滤掉。
+        {
+          name: "hmr-modules-guard",
+          enforce: "post",
+          handleHotUpdate(ctx: any) {
+            return ctx.modules.filter(Boolean)
+          }
+        }
+      ]
+    },
     title: "LBJhui-blog",
     description: "",
     cleanUrls: true,
@@ -60,7 +75,7 @@ export default withMermaid(
       logo: "/my-logo.svg",
       nav,
       sidebar,
-      outline: [2, 3],
+      outline: [2, 4],
       socialLinks: [
         { icon: "github", link: "https://github.com/LBJhui/LBJhui-blog" },
         {
